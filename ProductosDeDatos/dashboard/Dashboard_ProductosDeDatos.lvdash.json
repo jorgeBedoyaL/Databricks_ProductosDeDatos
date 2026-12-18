@@ -1,0 +1,818 @@
+{
+  "datasets": [
+    {
+      "name": "194df40b",
+      "displayName": "ventas_diarias",
+      "config": {
+        "version": "1.1",
+        "source": "comercial.oro.ventas_diarias",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "5d0ce182",
+      "displayName": "ventas_por_ciudad",
+      "config": {
+        "version": "1.1",
+        "source": "comercial.oro.ventas_por_ciudad",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "6b398a5f",
+      "displayName": "ranking_productos",
+      "config": {
+        "version": "1.1",
+        "source": "comercial.oro.ranking_productos",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "7dcc4073",
+      "displayName": "ultima_lectura_dispositivo",
+      "config": {
+        "version": "1.1",
+        "source": "telemetria.oro.ultima_lectura_dispositivo",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "11a01dad",
+      "displayName": "tendencia_lecturas",
+      "config": {
+        "version": "1.1",
+        "source": "telemetria.oro.tendencia_lecturas",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "873b9385",
+      "displayName": "resumen_10_minutos",
+      "config": {
+        "version": "1.1",
+        "source": "telemetria.oro.resumen_10_minutos",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "87b6e924",
+      "displayName": "Comercial",
+      "layout": [
+        {
+          "widget": {
+            "name": "monto-total",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "194df40b",
+                  "fields": [
+                    {
+                      "name": "sum(Monto)",
+                      "expression": "SUM(`Monto`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Monto total</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Monto)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 0
+                    },
+                    "significantFigures": {
+                      "type": "all"
+                    },
+                    "hideGroupSeparator": false
+                  },
+                  "style": {
+                    "fontSize": 32
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "4ab26c79",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "194df40b",
+                  "fields": [
+                    {
+                      "name": "sum(Ventas)",
+                      "expression": "SUM(`Ventas`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": {
+                  "value": "<span style=\"font-size:18px\">Ventas</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Ventas)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "8629e8a0",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "194df40b",
+                  "fields": [
+                    {
+                      "name": "sum(Unidades)",
+                      "expression": "SUM(`Unidades`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": {
+                  "value": "<span style=\"font-size:18px\">Unidades vendidas</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Unidades)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "evolucion-diaria",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "194df40b",
+                  "fields": [
+                    {
+                      "name": "daily(Fecha)",
+                      "expression": "DATE_TRUNC(\"DAY\", `Fecha`)"
+                    },
+                    {
+                      "name": "sum(Monto)",
+                      "expression": "SUM(`Monto`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Evolución diaria</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(Fecha)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Monto)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            },
+            "variables": []
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "ventas-por-ciudad",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "5d0ce182",
+                  "fields": [
+                    {
+                      "name": "Ciudad",
+                      "expression": "`Ciudad`"
+                    },
+                    {
+                      "name": "sum(Monto)",
+                      "expression": "SUM(`Monto`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Ventas por ciudad</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Ciudad",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Monto)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "ranking-productos",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6b398a5f",
+                  "fields": [
+                    {
+                      "name": "Nombre",
+                      "expression": "`Nombre`"
+                    },
+                    {
+                      "name": "sum(Monto)",
+                      "expression": "SUM(`Monto`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Ranking de productos</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Nombre",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Monto)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "9446993c",
+      "displayName": "Telemetría",
+      "layout": [
+        {
+          "widget": {
+            "name": "lecturas-validas",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "873b9385",
+                  "fields": [
+                    {
+                      "name": "sum(Lecturas)",
+                      "expression": "SUM(`Lecturas`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Lecturas válidas</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Lecturas)",
+                  "style": {
+                    "fontSize": 32
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "3c0d110a",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "873b9385",
+                  "fields": [
+                    {
+                      "name": "sum(Alertas)",
+                      "expression": "SUM(`Alertas`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Alertas</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Alertas)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "ad5ffe8f",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7dcc4073",
+                  "fields": [
+                    {
+                      "name": "count(DispositivoId)",
+                      "expression": "COUNT(`DispositivoId`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Dispositivos</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "count(DispositivoId)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "evolucion-temperatura",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "11a01dad",
+                  "fields": [
+                    {
+                      "name": "DispositivoId",
+                      "expression": "`DispositivoId`"
+                    },
+                    {
+                      "name": "hourly(FechaLectura)",
+                      "expression": "DATE_TRUNC(\"HOUR\", `FechaLectura`)"
+                    },
+                    {
+                      "name": "avg(Temperatura)",
+                      "expression": "AVG(`Temperatura`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Evolución de temperatura",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "hourly(FechaLectura)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(Temperatura)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "DispositivoId",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            },
+            "variables": []
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "alertas-por-sensor",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "873b9385",
+                  "fields": [
+                    {
+                      "name": "DispositivoId",
+                      "expression": "`DispositivoId`"
+                    },
+                    {
+                      "name": "sum(Alertas)",
+                      "expression": "SUM(`Alertas`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Alertas por sensor</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "DispositivoId",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Alertas)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "estado-actual",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7dcc4073",
+                  "fields": [
+                    {
+                      "name": "DispositivoId",
+                      "expression": "`DispositivoId`"
+                    },
+                    {
+                      "name": "Temperatura",
+                      "expression": "`Temperatura`"
+                    },
+                    {
+                      "name": "Humedad",
+                      "expression": "`Humedad`"
+                    },
+                    {
+                      "name": "EstadoTermico",
+                      "expression": "`EstadoTermico`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Estado actual</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "DispositivoId"
+                  },
+                  {
+                    "fieldName": "Temperatura"
+                  },
+                  {
+                    "fieldName": "Humedad"
+                  },
+                  {
+                    "fieldName": "EstadoTermico"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 6,
+            "width": 6,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
